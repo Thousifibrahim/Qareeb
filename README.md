@@ -13,7 +13,7 @@ A public presentation repository for the Qareeb Ramadan community application, c
 
 - **Vercel** serves the frontend application.
 - **Render** runs the active backend service.
-- **Supabase** can provide managed data or authentication services through provider-side configuration.
+- **Neon** can provide managed data or authentication services through provider-side configuration.
 - Railway configuration remains in the repository as a legacy deployment option; the current Railway workspace is inactive and is not the production backend.
 
 Live frontend: [https://useqareeb.vercel.app](https://useqareeb.vercel.app)
