@@ -1,27 +1,25 @@
 # Qareeb
 
-![stack: JavaScript](https://img.shields.io/badge/stack-JavaScript-F7DF1E) ![stack: Python](https://img.shields.io/badge/stack-Python-3776AB) ![stack: CSS](https://img.shields.io/badge/stack-CSS-1572B6) ![stack: HTML](https://img.shields.io/badge/stack-HTML-E34F26)
+A Ramadan community application with calendar, Quran, event, and user-account features.
 
-App made for Ramadan For Charity | Islamic Calender  | Quran | Updates on Events
+## Stack
 
-## Overview
+- React, Vite, and Tailwind CSS
+- Flask and SQLAlchemy
+- PostgreSQL
+- JWT authentication
 
-This repository contains the source code and supporting files for **Qareeb**.
+## Infrastructure
 
-## Getting started
+- **Vercel** for the frontend deployment
+- **Railway** for the Flask service and PostgreSQL
+- **Supabase** for managed data or authentication services where enabled
+- Environment-driven API URLs, database URLs, and secret keys
 
-```bash
-git clone https://github.com/Thousifibrahim/Qareeb.git
-cd Qareeb
-```
+See `RAILWAY_DEPLOY.md` for the deployment flow. Provider credentials and environment values must not be committed; use the tracked `.env.example` files as references.
 
-Check the repository files for the project-specific entry point and setup requirements. Do not commit credentials, API keys, or private configuration files.
+## Security
 
-## Project links
-
-- [Source code](https://github.com/Thousifibrahim/Qareeb)
-- [Issues and discussions](https://github.com/Thousifibrahim/Qareeb/issues)
-
-## License
-
-See the repository's `LICENSE` file, when present.
+- Keep `SECRET_KEY` and `JWT_SECRET_KEY` in provider secrets.
+- Configure the frontend `VITE_API_URL` in Vercel.
+- Rotate any credential that has appeared in an earlier commit.
