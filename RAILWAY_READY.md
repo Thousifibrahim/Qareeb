@@ -1,76 +1,23 @@
-# 🚂 Railway Configuration Summary
+# Railway Deployment
 
-## ✅ Files Created/Updated for Railway
+This repository supports a Railway deployment for the Flask backend and PostgreSQL database. The frontend can be deployed separately or served from the same service after its production build.
 
-### **Root Level Configuration**
-- `requirements.txt` - Python dependencies with PostgreSQL support
-- `Procfile` - Railway startup command
-- `nixpacks.toml` - Build configuration for Python + Node.js
-- `.env.railway` - Environment variables template
-- `RAILWAY_DEPLOY.md` - Complete deployment guide
-- `railway_check.py` - Deployment readiness checker
-- `railway_test.py` - Local Railway simulation
+## Required environment variables
 
-### **Backend Updates**
-- `backend/config.py` - Added Railway PostgreSQL support
-- `backend/app.py` - Railway-compatible CORS and static file serving
+- `SECRET_KEY`
+- `JWT_SECRET_KEY`
+- `DATABASE_URL` (provided by Railway PostgreSQL)
+- `RAILWAY_ENVIRONMENT=true`
+- `GOOGLE_MAPS_API_KEY` when maps are enabled
 
-### **Frontend Ready**
-- `frontend/package.json` - Build script ready
-- `frontend/vite.config.js` - API proxy configured
+Use Railway service variables for secrets. Do not commit `.env` or provider-specific environment files.
 
-## 🎯 Railway Deployment Steps
+## Deployment flow
 
-### 1. **Quick Deploy**
-```bash
-# Check readiness
-python railway_check.py
+1. Create a Railway project linked to the repository.
+2. Add PostgreSQL to the project.
+3. Set the required variables in Railway.
+4. Deploy from `main` and verify `/api/health`.
+5. Configure the frontend `VITE_API_URL` in the Vercel project.
 
-# Go to railway.app and deploy from GitHub
-# Railway auto-detects and deploys!
-```
-
-### 2. **Environment Variables** (Add in Railway Dashboard)
-```
-SECRET_KEY=your-super-secure-secret-key-2025
-JWT_SECRET_KEY=your-jwt-secret-key-2025
-RAILWAY_ENVIRONMENT=true
-```
-
-### 3. **Add PostgreSQL Service**
-- In Railway dashboard: "Add Service" → "PostgreSQL"
-- `DATABASE_URL` is automatically provided
-
-## 🏗️ What Railway Does Automatically
-
-1. **Detects**: Python + Node.js full-stack app
-2. **Installs**: `pip install -r requirements.txt`
-3. **Builds**: `cd frontend && npm install && npm run build`
-4. **Copies**: Built frontend to `backend/static/`
-5. **Starts**: `gunicorn backend.app:app --bind 0.0.0.0:$PORT`
-6. **Provides**: Free PostgreSQL database
-7. **Enables**: HTTPS with custom domain
-
-## 🌟 App Features on Railway
-
-- **Full-Stack**: React frontend + Flask backend
-- **Database**: PostgreSQL (auto-managed)
-- **Authentication**: JWT with admin panel
-- **Islamic Features**: Prayer times, Quran, Hadith
-- **Admin Access**: `ahilxdesigns@gmail.com` / `Qareeb@2025`
-- **Responsive**: Mobile-friendly design
-- **Secure**: HTTPS, CORS protection
-
-## 💰 Railway Pricing
-- **$5/month** usage credit (perfect for this app size)
-- **Free PostgreSQL** database included
-- **Custom domains** supported
-- **Auto-scaling** based on usage
-
-## 🎉 Your App URLs (After Deployment)
-- **Frontend**: `https://your-app.railway.app`
-- **API Health**: `https://your-app.railway.app/api/health`
-- **Admin Panel**: `https://your-app.railway.app/admin`
-
----
-**Ready to deploy! Your Qareeb Islamic Companion app is fully Railway-compatible! 🕌✨**
+No passwords or admin credentials should be stored in this guide or repository.
