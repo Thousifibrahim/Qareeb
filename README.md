@@ -1,25 +1,25 @@
 # Qareeb
 
-A Ramadan community application with calendar, Quran, event, and user-account features.
+A public presentation repository for the Qareeb Ramadan community application, covering calendar, Quran, event, and user-account experiences.
 
 ## Stack
 
 - React, Vite, and Tailwind CSS
 - Flask and SQLAlchemy
-- PostgreSQL
+- PostgreSQL-compatible data layer
 - JWT authentication
 
-## Infrastructure
+## Deployment architecture
 
-- **Vercel** for the frontend deployment
-- **Railway** for the Flask service and PostgreSQL
-- **Supabase** for managed data or authentication services where enabled
-- Environment-driven API URLs, database URLs, and secret keys
+- **Vercel** serves the frontend application.
+- **Render** runs the active backend service.
+- **Supabase** can provide managed data or authentication services through provider-side configuration.
+- Railway configuration remains in the repository as a legacy deployment option; the current Railway workspace is inactive and is not the production backend.
 
-See `RAILWAY_DEPLOY.md` for the deployment flow. Provider credentials and environment values must not be committed; use the tracked `.env.example` files as references.
+Live frontend: [https://useqareeb.vercel.app](https://useqareeb.vercel.app)
+
+All API URLs, database URLs, secret keys, SMTP values, and provider credentials must remain in the hosting dashboards. `.env.example` files document required variable names only.
 
 ## Security
 
-- Keep `SECRET_KEY` and `JWT_SECRET_KEY` in provider secrets.
-- Configure the frontend `VITE_API_URL` in Vercel.
-- Rotate any credential that has appeared in an earlier commit.
+Do not commit production credentials, admin credentials, database connection strings, or provider tokens. Rotate any value that appeared in an earlier commit, even if it has been removed from the current branch.
