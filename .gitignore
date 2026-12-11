@@ -184,3 +184,7 @@ Get-Status.ps1
 Update-Repo.ps1
 # ===========================================
 RENDER_DEPLYMENT.md
+
+# Deployment environment values (commit examples only)
+.env.railway
+.env.production
